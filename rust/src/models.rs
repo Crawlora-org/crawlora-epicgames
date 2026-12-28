@@ -17,7 +17,11 @@ pub struct ModelAppResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelEpicgamesAchievementsResponse {
-    #[serde(rename = "Achievement", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "Achievement",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub achievement: Option<serde_json::Value>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -41,7 +45,11 @@ pub struct ModelEpicgamesCatalogResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelEpicgamesCategoryResponse {
-    #[serde(rename = "StoreCategory", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "StoreCategory",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub store_category: Option<serde_json::Value>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -49,13 +57,21 @@ pub struct ModelEpicgamesCategoryResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelEpicgamesContentListResponse {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "items", default, skip_serializing_if = "Option::is_none")]
     pub items: Option<Vec<serde_json::Value>>,
     #[serde(rename = "locale", default, skip_serializing_if = "Option::is_none")]
     pub locale: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -65,13 +81,21 @@ pub struct ModelEpicgamesContentListResponse {
 pub struct ModelEpicgamesContentResponse {
     #[serde(rename = "content", default, skip_serializing_if = "Option::is_none")]
     pub content: Option<serde_json::Value>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "locale", default, skip_serializing_if = "Option::is_none")]
     pub locale: Option<String>,
     #[serde(rename = "slug", default, skip_serializing_if = "Option::is_none")]
     pub slug: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -79,7 +103,11 @@ pub struct ModelEpicgamesContentResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelEpicgamesExternalSearchResponse {
-    #[serde(rename = "ExternalCatalog", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "ExternalCatalog",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub external_catalog: Option<serde_json::Value>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -103,7 +131,11 @@ pub struct ModelEpicgamesProductConfigResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelEpicgamesProductResponse {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "locale", default, skip_serializing_if = "Option::is_none")]
     pub locale: Option<String>,
@@ -111,7 +143,11 @@ pub struct ModelEpicgamesProductResponse {
     pub product: Option<serde_json::Value>,
     #[serde(rename = "slug", default, skip_serializing_if = "Option::is_none")]
     pub slug: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -127,7 +163,11 @@ pub struct ModelEpicgamesPromotionsResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelEpicgamesRatingsResponse {
-    #[serde(rename = "RatingsPolls", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "RatingsPolls",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub ratings_polls: Option<serde_json::Value>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,

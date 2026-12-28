@@ -13,7 +13,9 @@ pub struct Services {
 impl Services {
     pub(crate) fn new(inner: Arc<ClientInner>) -> Self {
         Self {
-            epicgames: EpicgamesApi { inner: Arc::clone(&inner) },
+            epicgames: EpicgamesApi {
+                inner: Arc::clone(&inner),
+            },
         }
     }
 }
@@ -270,110 +272,167 @@ impl EpicgamesApi {
         &self,
         params: EpicgamesAchievementsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("epicgames-achievements", &params, RequestOptions::default()).await
+        self.inner
+            .call("epicgames-achievements", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn addons(&self, params: EpicgamesAddonsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("epicgames-addons", &params, RequestOptions::default()).await
+        self.inner
+            .call("epicgames-addons", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn bundle(&self, params: EpicgamesBundleParams) -> Result<ApiResponse, Error> {
-        self.inner.call("epicgames-bundle", &params, RequestOptions::default()).await
+        self.inner
+            .call("epicgames-bundle", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn bundles(&self, params: EpicgamesBundlesParams) -> Result<ApiResponse, Error> {
-        self.inner.call("epicgames-bundles", &params, RequestOptions::default()).await
+        self.inner
+            .call("epicgames-bundles", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn catalog_item(
         &self,
         params: EpicgamesCatalogItemParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("epicgames-catalog-item", &params, RequestOptions::default()).await
+        self.inner
+            .call("epicgames-catalog-item", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn categories(
         &self,
         params: EpicgamesCategoriesParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("epicgames-categories", &params, RequestOptions::default()).await
+        self.inner
+            .call("epicgames-categories", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn category(&self, params: EpicgamesCategoryParams) -> Result<ApiResponse, Error> {
-        self.inner.call("epicgames-category", &params, RequestOptions::default()).await
+        self.inner
+            .call("epicgames-category", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn country(&self, params: EpicgamesCountryParams) -> Result<ApiResponse, Error> {
-        self.inner.call("epicgames-country", &params, RequestOptions::default()).await
+        self.inner
+            .call("epicgames-country", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn event(&self, params: EpicgamesEventParams) -> Result<ApiResponse, Error> {
-        self.inner.call("epicgames-event", &params, RequestOptions::default()).await
+        self.inner
+            .call("epicgames-event", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn events(&self, params: EpicgamesEventsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("epicgames-events", &params, RequestOptions::default()).await
+        self.inner
+            .call("epicgames-events", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn external_search(
         &self,
         params: EpicgamesExternalSearchParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("epicgames-external-search", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "epicgames-external-search",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn free_promotions(
         &self,
         params: EpicgamesFreePromotionsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("epicgames-free-promotions", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "epicgames-free-promotions",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn namespace(&self, params: EpicgamesNamespaceParams) -> Result<ApiResponse, Error> {
-        self.inner.call("epicgames-namespace", &params, RequestOptions::default()).await
+        self.inner
+            .call("epicgames-namespace", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn news(&self, params: EpicgamesNewsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("epicgames-news", &params, RequestOptions::default()).await
+        self.inner
+            .call("epicgames-news", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn offer(&self, params: EpicgamesOfferParams) -> Result<ApiResponse, Error> {
-        self.inner.call("epicgames-offer", &params, RequestOptions::default()).await
+        self.inner
+            .call("epicgames-offer", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn product_config(
         &self,
         params: EpicgamesProductConfigParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("epicgames-product-config", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "epicgames-product-config",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn product(&self, params: EpicgamesProductParams) -> Result<ApiResponse, Error> {
-        self.inner.call("epicgames-product", &params, RequestOptions::default()).await
+        self.inner
+            .call("epicgames-product", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn ratings(&self, params: EpicgamesRatingsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("epicgames-ratings", &params, RequestOptions::default()).await
+        self.inner
+            .call("epicgames-ratings", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn sale(&self, params: EpicgamesSaleParams) -> Result<ApiResponse, Error> {
-        self.inner.call("epicgames-sale", &params, RequestOptions::default()).await
+        self.inner
+            .call("epicgames-sale", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn sales(&self, params: EpicgamesSalesParams) -> Result<ApiResponse, Error> {
-        self.inner.call("epicgames-sales", &params, RequestOptions::default()).await
+        self.inner
+            .call("epicgames-sales", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn search(&self, params: EpicgamesSearchParams) -> Result<ApiResponse, Error> {
-        self.inner.call("epicgames-search", &params, RequestOptions::default()).await
+        self.inner
+            .call("epicgames-search", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn sub_items(&self, params: EpicgamesSubItemsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("epicgames-sub-items", &params, RequestOptions::default()).await
+        self.inner
+            .call("epicgames-sub-items", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn tags(&self, params: EpicgamesTagsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("epicgames-tags", &params, RequestOptions::default()).await
+        self.inner
+            .call("epicgames-tags", &params, RequestOptions::default())
+            .await
     }
-
 }
