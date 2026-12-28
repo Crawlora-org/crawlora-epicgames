@@ -1,0 +1,48 @@
+{
+  "name": "crawlora/epicgames",
+  "description": "PHP client for Crawlora's hosted Epic Games Store API. Access store catalog search, offers, editions, add-ons and achievements.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "epicgames",
+    "epic-games-store",
+    "epicgames-api",
+    "epic-games-store-api",
+    "epicgames-scraper",
+    "epic-games-store-scraper",
+    "epicgames-data",
+    "epic-games-store-data",
+    "epicgames-store-catalog-search",
+    "epicgames-offers",
+    "epicgames-editions",
+    "epicgames-add-ons-achievements"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Epicgames\\": "php/src/Crawlora/Epicgames/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Epicgames\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=epicgames-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-epicgames",
+    "docs": "https://github.com/Crawlora-org/crawlora-epicgames/blob/main/php/README.md"
+  }
+}

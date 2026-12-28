@@ -1,0 +1,1815 @@
+{
+  "platform": "epicgames",
+  "operationCount": 23,
+  "operationIds": [
+    "epicgames-achievements",
+    "epicgames-addons",
+    "epicgames-bundle",
+    "epicgames-bundles",
+    "epicgames-catalog-item",
+    "epicgames-categories",
+    "epicgames-category",
+    "epicgames-country",
+    "epicgames-event",
+    "epicgames-events",
+    "epicgames-external-search",
+    "epicgames-free-promotions",
+    "epicgames-namespace",
+    "epicgames-news",
+    "epicgames-offer",
+    "epicgames-product",
+    "epicgames-product-config",
+    "epicgames-ratings",
+    "epicgames-sale",
+    "epicgames-sales",
+    "epicgames-search",
+    "epicgames-sub-items",
+    "epicgames-tags"
+  ],
+  "methods": {
+    "achievements": "epicgames-achievements",
+    "addons": "epicgames-addons",
+    "bundle": "epicgames-bundle",
+    "bundles": "epicgames-bundles",
+    "catalog_item": "epicgames-catalog-item",
+    "categories": "epicgames-categories",
+    "category": "epicgames-category",
+    "country": "epicgames-country",
+    "event": "epicgames-event",
+    "events": "epicgames-events",
+    "external_search": "epicgames-external-search",
+    "free_promotions": "epicgames-free-promotions",
+    "namespace": "epicgames-namespace",
+    "news": "epicgames-news",
+    "offer": "epicgames-offer",
+    "product_config": "epicgames-product-config",
+    "product": "epicgames-product",
+    "ratings": "epicgames-ratings",
+    "sale": "epicgames-sale",
+    "sales": "epicgames-sales",
+    "search": "epicgames-search",
+    "sub_items": "epicgames-sub-items",
+    "tags": "epicgames-tags"
+  },
+  "operations": {
+    "epicgames-achievements": {
+      "id": "epicgames-achievements",
+      "method": "GET",
+      "path": "/epicgames/achievements",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "namespace",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Catalogue namespace (the product's sandbox id)",
+          "in": "query",
+          "name": "namespace",
+          "required": true,
+          "type": "string",
+          "x-example": "9773aa1aa54f4f7b80e44bef04986cea"
+        },
+        {
+          "default": "en-US",
+          "description": "Store locale",
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "epicgames-addons": {
+      "id": "epicgames-addons",
+      "method": "GET",
+      "path": "/epicgames/addons",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "namespace",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "categories",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sortBy",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "releaseDate",
+            "title",
+            "currentPrice",
+            "creationDate",
+            "effectiveDate",
+            "viewableDate",
+            "lastModifiedDate"
+          ]
+        },
+        {
+          "name": "sortDir",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ASC",
+            "DESC"
+          ]
+        },
+        {
+          "name": "count",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Catalogue namespace whose add-ons to list",
+          "in": "query",
+          "name": "namespace",
+          "required": true,
+          "type": "string",
+          "x-example": "fn"
+        },
+        {
+          "default": "addons|digitalextras",
+          "description": "Store category path or a pipe-separated list",
+          "in": "query",
+          "name": "categories",
+          "type": "string"
+        },
+        {
+          "default": "releaseDate",
+          "description": "Sort field",
+          "enum": [
+            "releaseDate",
+            "title",
+            "currentPrice",
+            "creationDate",
+            "effectiveDate",
+            "viewableDate",
+            "lastModifiedDate"
+          ],
+          "in": "query",
+          "name": "sortBy",
+          "type": "string"
+        },
+        {
+          "default": "DESC",
+          "description": "Sort direction",
+          "enum": [
+            "ASC",
+            "DESC"
+          ],
+          "in": "query",
+          "name": "sortDir",
+          "type": "string"
+        },
+        {
+          "default": 20,
+          "description": "Page size, 1 to 40",
+          "in": "query",
+          "maximum": 40,
+          "minimum": 1,
+          "name": "count",
+          "type": "integer"
+        },
+        {
+          "default": "US",
+          "description": "Two-letter storefront country whose prices are returned",
+          "in": "query",
+          "name": "country",
+          "type": "string"
+        },
+        {
+          "default": "en-US",
+          "description": "Store locale",
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "epicgames-bundle": {
+      "id": "epicgames-bundle",
+      "method": "GET",
+      "path": "/epicgames/bundle/{slug}",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ar",
+            "de",
+            "en-US",
+            "es-ES",
+            "es-MX",
+            "fr",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "zh-CN",
+            "zh-Hant"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Bundle page slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "high-on-life-franchise-bundle"
+        },
+        {
+          "default": "en-US",
+          "description": "Content language",
+          "enum": [
+            "ar",
+            "de",
+            "en-US",
+            "es-ES",
+            "es-MX",
+            "fr",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "zh-CN",
+            "zh-Hant"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "epicgames-bundles": {
+      "id": "epicgames-bundles",
+      "method": "GET",
+      "path": "/epicgames/bundles",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ar",
+            "de",
+            "en-US",
+            "es-ES",
+            "es-MX",
+            "fr",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "zh-CN",
+            "zh-Hant"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "en-US",
+          "description": "Content language",
+          "enum": [
+            "ar",
+            "de",
+            "en-US",
+            "es-ES",
+            "es-MX",
+            "fr",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "zh-CN",
+            "zh-Hant"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "epicgames-catalog-item": {
+      "id": "epicgames-catalog-item",
+      "method": "GET",
+      "path": "/epicgames/catalog-item",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "namespace",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Catalogue namespace",
+          "in": "query",
+          "name": "namespace",
+          "required": true,
+          "type": "string",
+          "x-example": "9773aa1aa54f4f7b80e44bef04986cea"
+        },
+        {
+          "description": "Catalogue item id (items[].id of an epicgames-search element)",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "e5f19442ad29489c8a6e055dd2b6bbb1"
+        },
+        {
+          "default": "en-US",
+          "description": "Store locale",
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "epicgames-categories": {
+      "id": "epicgames-categories",
+      "method": "GET",
+      "path": "/epicgames/categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ar",
+            "de",
+            "en-US",
+            "es-ES",
+            "es-MX",
+            "fr",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "zh-CN",
+            "zh-Hant"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "en-US",
+          "description": "Content language",
+          "enum": [
+            "ar",
+            "de",
+            "en-US",
+            "es-ES",
+            "es-MX",
+            "fr",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "zh-CN",
+            "zh-Hant"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "epicgames-category": {
+      "id": "epicgames-category",
+      "method": "GET",
+      "path": "/epicgames/category/{slug}",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Category slug from epicgames-categories",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "action-games"
+        },
+        {
+          "default": "en-US",
+          "description": "Store locale",
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "epicgames-country": {
+      "id": "epicgames-country",
+      "method": "GET",
+      "path": "/epicgames/country",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "currency",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Two-letter storefront country code",
+          "in": "query",
+          "name": "country",
+          "required": true,
+          "type": "string",
+          "x-example": "JP"
+        },
+        {
+          "description": "Three-letter currency code whose decimals and symbol to include",
+          "in": "query",
+          "name": "currency",
+          "type": "string",
+          "x-example": "JPY"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "epicgames-event": {
+      "id": "epicgames-event",
+      "method": "GET",
+      "path": "/epicgames/event/{slug}",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ar",
+            "de",
+            "en-US",
+            "es-ES",
+            "es-MX",
+            "fr",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "zh-CN",
+            "zh-Hant"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Event page slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "the-game-awards"
+        },
+        {
+          "default": "en-US",
+          "description": "Content language",
+          "enum": [
+            "ar",
+            "de",
+            "en-US",
+            "es-ES",
+            "es-MX",
+            "fr",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "zh-CN",
+            "zh-Hant"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "epicgames-events": {
+      "id": "epicgames-events",
+      "method": "GET",
+      "path": "/epicgames/events",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ar",
+            "de",
+            "en-US",
+            "es-ES",
+            "es-MX",
+            "fr",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "zh-CN",
+            "zh-Hant"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "en-US",
+          "description": "Content language",
+          "enum": [
+            "ar",
+            "de",
+            "en-US",
+            "es-ES",
+            "es-MX",
+            "fr",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "zh-CN",
+            "zh-Hant"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "epicgames-external-search": {
+      "id": "epicgames-external-search",
+      "method": "GET",
+      "path": "/epicgames/external-search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "keyword",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "count",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search text over external game titles",
+          "in": "query",
+          "name": "keyword",
+          "required": true,
+          "type": "string",
+          "x-example": "civ"
+        },
+        {
+          "default": 0,
+          "description": "Zero-based offset",
+          "in": "query",
+          "minimum": 0,
+          "name": "start",
+          "type": "integer"
+        },
+        {
+          "default": 20,
+          "description": "Page size, 1 to 100",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "count",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "epicgames-free-promotions": {
+      "id": "epicgames-free-promotions",
+      "method": "GET",
+      "path": "/epicgames/free-promotions",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "en-US",
+          "description": "Store locale",
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        },
+        {
+          "default": "US",
+          "description": "Two-letter country code",
+          "in": "query",
+          "name": "country",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "epicgames-namespace": {
+      "id": "epicgames-namespace",
+      "method": "GET",
+      "path": "/epicgames/namespace",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "namespace",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Catalogue namespace",
+          "in": "query",
+          "name": "namespace",
+          "required": true,
+          "type": "string",
+          "x-example": "fn"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "epicgames-news": {
+      "id": "epicgames-news",
+      "method": "GET",
+      "path": "/epicgames/news",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ar",
+            "de",
+            "en-US",
+            "es-ES",
+            "es-MX",
+            "fr",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "zh-CN",
+            "zh-Hant"
+          ]
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Launcher",
+            "News",
+            "fortnite"
+          ]
+        },
+        {
+          "name": "count",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "en-US",
+          "description": "Content language",
+          "enum": [
+            "ar",
+            "de",
+            "en-US",
+            "es-ES",
+            "es-MX",
+            "fr",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "zh-CN",
+            "zh-Hant"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        },
+        {
+          "description": "Post category",
+          "enum": [
+            "Launcher",
+            "News",
+            "fortnite"
+          ],
+          "in": "query",
+          "name": "category",
+          "type": "string"
+        },
+        {
+          "default": 20,
+          "description": "Page size, 1 to 100",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "count",
+          "type": "integer"
+        },
+        {
+          "default": 0,
+          "description": "Zero-based offset of the first post",
+          "in": "query",
+          "minimum": 0,
+          "name": "start",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "epicgames-offer": {
+      "id": "epicgames-offer",
+      "method": "GET",
+      "path": "/epicgames/offer",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "namespace",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Catalogue namespace of the offer",
+          "in": "query",
+          "name": "namespace",
+          "required": true,
+          "type": "string",
+          "x-example": "469efc19125a4c3fb518e4723ad3010e"
+        },
+        {
+          "description": "Offer id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "b3c31de27f6943e5a5021cb295355059"
+        },
+        {
+          "default": "US",
+          "description": "Two-letter storefront country whose price is returned",
+          "in": "query",
+          "name": "country",
+          "type": "string"
+        },
+        {
+          "default": "en-US",
+          "description": "Store locale",
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "epicgames-product-config": {
+      "id": "epicgames-product-config",
+      "method": "GET",
+      "path": "/epicgames/product-config",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "namespace",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Catalogue namespace, the sandbox id of the product",
+          "in": "query",
+          "name": "namespace",
+          "required": true,
+          "type": "string",
+          "x-example": "9773aa1aa54f4f7b80e44bef04986cea"
+        },
+        {
+          "default": "en-US",
+          "description": "Store locale",
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "epicgames-product": {
+      "id": "epicgames-product",
+      "method": "GET",
+      "path": "/epicgames/product/{slug}",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ar",
+            "de",
+            "en-US",
+            "es-ES",
+            "es-MX",
+            "fr",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "zh-CN",
+            "zh-Hant"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Product page slug: lowercase letters, digits and hyphens",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "hades"
+        },
+        {
+          "default": "en-US",
+          "description": "Content language",
+          "enum": [
+            "ar",
+            "de",
+            "en-US",
+            "es-ES",
+            "es-MX",
+            "fr",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "zh-CN",
+            "zh-Hant"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "epicgames-ratings": {
+      "id": "epicgames-ratings",
+      "method": "GET",
+      "path": "/epicgames/ratings",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "namespace",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Catalogue namespace (the product's sandbox id)",
+          "in": "query",
+          "name": "namespace",
+          "required": true,
+          "type": "string",
+          "x-example": "9773aa1aa54f4f7b80e44bef04986cea"
+        },
+        {
+          "default": "en-US",
+          "description": "Store locale",
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "epicgames-sale": {
+      "id": "epicgames-sale",
+      "method": "GET",
+      "path": "/epicgames/sale/{slug}",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ar",
+            "de",
+            "en-US",
+            "es-ES",
+            "es-MX",
+            "fr",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "zh-CN",
+            "zh-Hant"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Sale page slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "holiday-sale"
+        },
+        {
+          "default": "en-US",
+          "description": "Content language",
+          "enum": [
+            "ar",
+            "de",
+            "en-US",
+            "es-ES",
+            "es-MX",
+            "fr",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "zh-CN",
+            "zh-Hant"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "epicgames-sales": {
+      "id": "epicgames-sales",
+      "method": "GET",
+      "path": "/epicgames/sales",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ar",
+            "de",
+            "en-US",
+            "es-ES",
+            "es-MX",
+            "fr",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "zh-CN",
+            "zh-Hant"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "en-US",
+          "description": "Content language",
+          "enum": [
+            "ar",
+            "de",
+            "en-US",
+            "es-ES",
+            "es-MX",
+            "fr",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "zh-CN",
+            "zh-Hant"
+          ],
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "epicgames-search": {
+      "id": "epicgames-search",
+      "method": "GET",
+      "path": "/epicgames/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "keywords",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "tag",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "namespace",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sortBy",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "releaseDate",
+            "title",
+            "currentPrice",
+            "creationDate",
+            "effectiveDate",
+            "viewableDate",
+            "lastModifiedDate"
+          ]
+        },
+        {
+          "name": "sortDir",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ASC",
+            "DESC"
+          ]
+        },
+        {
+          "name": "onSale",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "freeGame",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "count",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "allowCountries",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "offerType",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "BASE_GAME",
+            "ADD_ON",
+            "DLC",
+            "EDITION",
+            "BUNDLE",
+            "DYNAMIC_BUNDLE",
+            "VIRTUAL_CURRENCY",
+            "OTHERS"
+          ]
+        },
+        {
+          "name": "comingSoon",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "priceRange",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "itemNs",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "releaseDate",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "effectiveDate",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free-text search over offer titles and descriptions (at most 200 characters)",
+          "in": "query",
+          "name": "keywords",
+          "type": "string",
+          "x-example": "hades"
+        },
+        {
+          "default": "games/edition/base|bundles/games|editors",
+          "description": "Store category path or a pipe-separated list",
+          "in": "query",
+          "name": "category",
+          "type": "string"
+        },
+        {
+          "description": "Numeric tag id (see epicgames-tags) or a pipe-separated list; every listed tag must match, for example 1216|1367 is Action AND RPG",
+          "in": "query",
+          "name": "tag",
+          "type": "string",
+          "x-example": "1216"
+        },
+        {
+          "description": "Catalogue namespace to restrict the search to, for example fn",
+          "in": "query",
+          "name": "namespace",
+          "type": "string",
+          "x-example": "fn"
+        },
+        {
+          "default": "releaseDate",
+          "description": "Sort field",
+          "enum": [
+            "releaseDate",
+            "title",
+            "currentPrice",
+            "creationDate",
+            "effectiveDate",
+            "viewableDate",
+            "lastModifiedDate"
+          ],
+          "in": "query",
+          "name": "sortBy",
+          "type": "string"
+        },
+        {
+          "default": "DESC",
+          "description": "Sort direction",
+          "enum": [
+            "ASC",
+            "DESC"
+          ],
+          "in": "query",
+          "name": "sortDir",
+          "type": "string"
+        },
+        {
+          "description": "Only offers currently on sale",
+          "in": "query",
+          "name": "onSale",
+          "type": "boolean"
+        },
+        {
+          "description": "Only free offers",
+          "in": "query",
+          "name": "freeGame",
+          "type": "boolean"
+        },
+        {
+          "default": 20,
+          "description": "Page size, 1 to 40",
+          "in": "query",
+          "maximum": 40,
+          "minimum": 1,
+          "name": "count",
+          "type": "integer"
+        },
+        {
+          "default": 0,
+          "description": "Zero-based offset of the first offer",
+          "in": "query",
+          "minimum": 0,
+          "name": "start",
+          "type": "integer"
+        },
+        {
+          "default": "US",
+          "description": "Two-letter storefront country whose prices are returned",
+          "in": "query",
+          "name": "country",
+          "type": "string"
+        },
+        {
+          "description": "Two-letter country the offers must be sold in; defaults to country",
+          "in": "query",
+          "name": "allowCountries",
+          "type": "string"
+        },
+        {
+          "default": "en-US",
+          "description": "Store locale",
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        },
+        {
+          "description": "Offer type filter",
+          "enum": [
+            "BASE_GAME",
+            "ADD_ON",
+            "DLC",
+            "EDITION",
+            "BUNDLE",
+            "DYNAMIC_BUNDLE",
+            "VIRTUAL_CURRENCY",
+            "OTHERS"
+          ],
+          "in": "query",
+          "name": "offerType",
+          "type": "string"
+        },
+        {
+          "description": "true for unreleased offers only, false for released offers only",
+          "in": "query",
+          "name": "comingSoon",
+          "type": "boolean"
+        },
+        {
+          "description": "Price interval in minor units [min,max], either bound optional: [0,0] free, [1,] paid, [,2000] up to 20.00",
+          "in": "query",
+          "name": "priceRange",
+          "type": "string",
+          "x-example": "[1,5000]"
+        },
+        {
+          "description": "Namespace of an item the offer contains, for example fn",
+          "in": "query",
+          "name": "itemNs",
+          "type": "string",
+          "x-example": "fn"
+        },
+        {
+          "description": "Release date interval [start,end] with ISO-8601 timestamps",
+          "in": "query",
+          "name": "releaseDate",
+          "type": "string",
+          "x-example": "[2024-01-01T00:00:00.000Z,2024-12-31T23:59:59.999Z]"
+        },
+        {
+          "description": "Effective (listing) date interval [start,end] with ISO-8601 timestamps",
+          "in": "query",
+          "name": "effectiveDate",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "epicgames-sub-items": {
+      "id": "epicgames-sub-items",
+      "method": "GET",
+      "path": "/epicgames/sub-items",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "namespace",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Catalogue namespace of the offer",
+          "in": "query",
+          "name": "namespace",
+          "required": true,
+          "type": "string",
+          "x-example": "a5b2e2249c8f4d059785a9adf91fc479"
+        },
+        {
+          "description": "Offer id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "87085ffb434c46afa60463396b1a4794"
+        },
+        {
+          "default": "en-US",
+          "description": "Store locale",
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "epicgames-tags": {
+      "id": "epicgames-tags",
+      "method": "GET",
+      "path": "/epicgames/tags",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "group",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "namespace",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sortBy",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "referenceCount",
+            "name"
+          ]
+        },
+        {
+          "name": "sortDir",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ASC",
+            "DESC"
+          ]
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "count",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Tag group, for example genre, feature, platform; cannot be combined with namespace",
+          "in": "query",
+          "name": "group",
+          "type": "string",
+          "x-example": "genre"
+        },
+        {
+          "description": "Catalogue namespace whose offers' tags to list; cannot be combined with group or sort",
+          "in": "query",
+          "name": "namespace",
+          "type": "string",
+          "x-example": "fn"
+        },
+        {
+          "default": "en-US",
+          "description": "Store locale for tag names",
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        },
+        {
+          "default": "referenceCount",
+          "description": "Sort field",
+          "enum": [
+            "referenceCount",
+            "name"
+          ],
+          "in": "query",
+          "name": "sortBy",
+          "type": "string"
+        },
+        {
+          "default": "DESC",
+          "description": "Sort direction",
+          "enum": [
+            "ASC",
+            "DESC"
+          ],
+          "in": "query",
+          "name": "sortDir",
+          "type": "string"
+        },
+        {
+          "default": 0,
+          "description": "Zero-based offset",
+          "in": "query",
+          "minimum": 0,
+          "name": "start",
+          "type": "integer"
+        },
+        {
+          "default": 999,
+          "description": "Page size, 1 to 999",
+          "in": "query",
+          "maximum": 999,
+          "minimum": 1,
+          "name": "count",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

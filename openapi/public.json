@@ -1,0 +1,2436 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.AchievementsResponse": {
+      "properties": {
+        "Achievement": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.AddonsResponse": {
+      "properties": {
+        "Catalog": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.CatalogResponse": {
+      "properties": {
+        "Catalog": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.CategoryResponse": {
+      "properties": {
+        "StoreCategory": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.ContentListResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "locale": {
+          "example": "en-US",
+          "type": "string"
+        },
+        "source_url": {
+          "example": "https://store-content-ipv4.ak.epicgames.com/api/en-US/content/categories",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.ContentResponse": {
+      "properties": {
+        "content": {
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "locale": {
+          "example": "en-US",
+          "type": "string"
+        },
+        "slug": {
+          "example": "the-game-awards",
+          "type": "string"
+        },
+        "source_url": {
+          "example": "https://store-content-ipv4.ak.epicgames.com/api/en-US/content/blog-posts?count=20&start=0",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.ExternalSearchResponse": {
+      "properties": {
+        "ExternalCatalog": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.OfferResponse": {
+      "properties": {
+        "Catalog": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.ProductConfigResponse": {
+      "properties": {
+        "Product": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.ProductResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "locale": {
+          "example": "en-US",
+          "type": "string"
+        },
+        "product": {
+          "type": "object"
+        },
+        "slug": {
+          "example": "hades",
+          "type": "string"
+        },
+        "source_url": {
+          "example": "https://store-content-ipv4.ak.epicgames.com/api/en-US/content/products/hades",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.PromotionsResponse": {
+      "properties": {
+        "Catalog": {
+          "additionalProperties": {},
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.RatingsResponse": {
+      "properties": {
+        "RatingsPolls": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.SearchResponse": {
+      "properties": {
+        "Catalog": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.TagsResponse": {
+      "properties": {
+        "Catalog": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.achievementsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/epicgames.AchievementsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.addonsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/epicgames.AddonsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.catalogResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/epicgames.CatalogResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.categoryResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/epicgames.CategoryResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.contentListResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/epicgames.ContentListResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.contentResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/epicgames.ContentResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.externalSearchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/epicgames.ExternalSearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.freePromotionsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/epicgames.PromotionsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.offerResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/epicgames.OfferResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.productConfigResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/epicgames.ProductConfigResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.productResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/epicgames.ProductResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.ratingsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/epicgames.RatingsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/epicgames.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "epicgames.tagsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/epicgames.TagsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/epicgames/achievements": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a product's achievement record from the store's own Achievement query, verbatim: productId, totalAchievements, totalProductXP, the achievement sets (base game and DLC) with their XP, the platinum rarity percentage and every achievement with its locked and unlocked names and descriptions, hidden flag, XP, tier (name, colour, range), rarity percentage and icon links, in the requested locale. namespace is an epicgames-search element's namespace (the product's sandbox id); a namespace with no achievements answers 404. Browse data only.",
+        "operationId": "epicgames-achievements",
+        "parameters": [
+          {
+            "description": "Catalogue namespace (the product's sandbox id)",
+            "in": "query",
+            "name": "namespace",
+            "required": true,
+            "type": "string",
+            "x-example": "9773aa1aa54f4f7b80e44bef04986cea"
+          },
+          {
+            "default": "en-US",
+            "description": "Store locale",
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/epicgames.achievementsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Nothing matches the request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a product's Epic Games Store achievements",
+        "tags": [
+          "epicgames"
+        ]
+      }
+    },
+    "/epicgames/addons": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the storefront's own catalogOffers answer for one catalogue namespace verbatim: every add-on and digital extra offer with title, id, descriptions, technical details, status and dates, country allow and block lists, developer name, images, seller, slugs, tags with names, items, custom attributes, categories, page mappings and the regional price with formatted amounts and applied rules, plus paging with the total. namespace comes from an epicgames_search element; categories defaults to addons|digitalextras; sortBy and sortDir use the epicgames_search value sets; count is 1 to 40. Browse data only: nothing is claimed, purchased or redeemed.",
+        "operationId": "epicgames-addons",
+        "parameters": [
+          {
+            "description": "Catalogue namespace whose add-ons to list",
+            "in": "query",
+            "name": "namespace",
+            "required": true,
+            "type": "string",
+            "x-example": "fn"
+          },
+          {
+            "default": "addons|digitalextras",
+            "description": "Store category path or a pipe-separated list",
+            "in": "query",
+            "name": "categories",
+            "type": "string"
+          },
+          {
+            "default": "releaseDate",
+            "description": "Sort field",
+            "enum": [
+              "releaseDate",
+              "title",
+              "currentPrice",
+              "creationDate",
+              "effectiveDate",
+              "viewableDate",
+              "lastModifiedDate"
+            ],
+            "in": "query",
+            "name": "sortBy",
+            "type": "string"
+          },
+          {
+            "default": "DESC",
+            "description": "Sort direction",
+            "enum": [
+              "ASC",
+              "DESC"
+            ],
+            "in": "query",
+            "name": "sortDir",
+            "type": "string"
+          },
+          {
+            "default": 20,
+            "description": "Page size, 1 to 40",
+            "in": "query",
+            "maximum": 40,
+            "minimum": 1,
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "default": "US",
+            "description": "Two-letter storefront country whose prices are returned",
+            "in": "query",
+            "name": "country",
+            "type": "string"
+          },
+          {
+            "default": "en-US",
+            "description": "Store locale",
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/epicgames.addonsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the add-ons and digital extras of an Epic Games Store namespace",
+        "tags": [
+          "epicgames"
+        ]
+      }
+    },
+    "/epicgames/bundle/{slug}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one bundle's content-service page verbatim, including offer.namespace and offer.id (the keys epicgames-offer takes for its price), the product links, theme and page content, in one of 16 store languages. The slug comes from epicgames-bundles; an unknown slug answers 404. Content only.",
+        "operationId": "epicgames-bundle",
+        "parameters": [
+          {
+            "description": "Bundle page slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "high-on-life-franchise-bundle"
+          },
+          {
+            "default": "en-US",
+            "description": "Content language",
+            "enum": [
+              "ar",
+              "de",
+              "en-US",
+              "es-ES",
+              "es-MX",
+              "fr",
+              "it",
+              "ja",
+              "ko",
+              "pl",
+              "pt-BR",
+              "ru",
+              "th",
+              "tr",
+              "zh-CN",
+              "zh-Hant"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/epicgames.contentResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "No bundle page exists for the slug",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an Epic Games Store bundle page",
+        "tags": [
+          "epicgames"
+        ]
+      }
+    },
+    "/epicgames/bundles": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the content-service list of bundle pages (78 on 2026-12-19) with each bundle's title and slug, in one of 16 store languages. The slug feeds epicgames-bundle. Content only.",
+        "operationId": "epicgames-bundles",
+        "parameters": [
+          {
+            "default": "en-US",
+            "description": "Content language",
+            "enum": [
+              "ar",
+              "de",
+              "en-US",
+              "es-ES",
+              "es-MX",
+              "fr",
+              "it",
+              "ja",
+              "ko",
+              "pl",
+              "pt-BR",
+              "ru",
+              "th",
+              "tr",
+              "zh-CN",
+              "zh-Hant"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/epicgames.contentListResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Epic Games Store bundle pages",
+        "tags": [
+          "epicgames"
+        ]
+      }
+    },
+    "/epicgames/catalog-item": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one catalogue item from the store's own catalogItem query, verbatim: id, namespace, title, key images, categories, releaseInfo (appId, platforms, compatibleApps), custom attributes, dlcItemList (the item ids of its DLC) and mainGameItem (the base game item of a DLC). id is the catalogue ITEM id, an epicgames-search element items[].id, not the offer id; an unknown item answers 404. Browse data only.",
+        "operationId": "epicgames-catalog-item",
+        "parameters": [
+          {
+            "description": "Catalogue namespace",
+            "in": "query",
+            "name": "namespace",
+            "required": true,
+            "type": "string",
+            "x-example": "9773aa1aa54f4f7b80e44bef04986cea"
+          },
+          {
+            "description": "Catalogue item id (items[].id of an epicgames-search element)",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "e5f19442ad29489c8a6e055dd2b6bbb1"
+          },
+          {
+            "default": "en-US",
+            "description": "Store locale",
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/epicgames.catalogResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Nothing matches the request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an Epic Games Store catalogue item",
+        "tags": [
+          "epicgames"
+        ]
+      }
+    },
+    "/epicgames/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the store's content-service list of genre landing pages (41 on 2026-12-19: casual, open world, horror, rpg, ...) verbatim: each page's slug, title, tag name, description, FAQ and SEO data, in one of 16 store languages. pageData.tagName is the genre's tag name; epicgames-tags maps tag names to the numeric ids epicgames-search takes. Content only.",
+        "operationId": "epicgames-categories",
+        "parameters": [
+          {
+            "default": "en-US",
+            "description": "Content language",
+            "enum": [
+              "ar",
+              "de",
+              "en-US",
+              "es-ES",
+              "es-MX",
+              "fr",
+              "it",
+              "ja",
+              "ko",
+              "pl",
+              "pt-BR",
+              "ru",
+              "th",
+              "tr",
+              "zh-CN",
+              "zh-Hant"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/epicgames.contentListResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the Epic Games Store genre category pages",
+        "tags": [
+          "epicgames"
+        ]
+      }
+    },
+    "/epicgames/category/{slug}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one category page from the store's own StoreCategory query, verbatim: _slug, pageData (title, description, tagName), seo (title, description, keywords, images, Twitter and Open Graph data), faq and carousel (null for every one of the 41 categories on 2026-12-19; the carousel slides, topic offers and catalogue offers appear when the store fills it). The slug is the _slug of an epicgames-categories item; an unknown slug answers 404. Browse data only.",
+        "operationId": "epicgames-category",
+        "parameters": [
+          {
+            "description": "Category slug from epicgames-categories",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "action-games"
+          },
+          {
+            "default": "en-US",
+            "description": "Store locale",
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/epicgames.categoryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "No category page exists for the slug",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an Epic Games Store category page",
+        "tags": [
+          "epicgames"
+        ]
+      }
+    },
+    "/epicgames/country": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a storefront country from the store's own countryData query, verbatim: defaultCurrency, paymentCurrency and currencySymbolPlacement, and, when currency is given, that currency's decimals, code and symbol. All 250 ISO country codes are accepted by epicgames-search; only 41 return a regional price list and the rest are priced in USD. A country the store does not serve answers 404. Browse data only.",
+        "operationId": "epicgames-country",
+        "parameters": [
+          {
+            "description": "Two-letter storefront country code",
+            "in": "query",
+            "name": "country",
+            "required": true,
+            "type": "string",
+            "x-example": "JP"
+          },
+          {
+            "description": "Three-letter currency code whose decimals and symbol to include",
+            "in": "query",
+            "name": "currency",
+            "type": "string",
+            "x-example": "JPY"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/epicgames.catalogResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Nothing matches the request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an Epic Games Store storefront country",
+        "tags": [
+          "epicgames"
+        ]
+      }
+    },
+    "/epicgames/event/{slug}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one event's content-service page verbatim (header, theme, SEO data, FAQ and modules), in one of 16 store languages. The slug comes from epicgames-events; an unknown slug answers 404. Content only.",
+        "operationId": "epicgames-event",
+        "parameters": [
+          {
+            "description": "Event page slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "the-game-awards"
+          },
+          {
+            "default": "en-US",
+            "description": "Content language",
+            "enum": [
+              "ar",
+              "de",
+              "en-US",
+              "es-ES",
+              "es-MX",
+              "fr",
+              "it",
+              "ja",
+              "ko",
+              "pl",
+              "pt-BR",
+              "ru",
+              "th",
+              "tr",
+              "zh-CN",
+              "zh-Hant"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/epicgames.contentResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "No event page exists for the slug",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an Epic Games Store event page",
+        "tags": [
+          "epicgames"
+        ]
+      }
+    },
+    "/epicgames/events": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the content-service list of event pages (9 on 2026-12-19, for example the-game-awards, gamescom, summer-game-fest) with each event's title and slug, in one of 16 store languages. The slug feeds epicgames-event. Content only.",
+        "operationId": "epicgames-events",
+        "parameters": [
+          {
+            "default": "en-US",
+            "description": "Content language",
+            "enum": [
+              "ar",
+              "de",
+              "en-US",
+              "es-ES",
+              "es-MX",
+              "fr",
+              "it",
+              "ja",
+              "ko",
+              "pl",
+              "pt-BR",
+              "ru",
+              "th",
+              "tr",
+              "zh-CN",
+              "zh-Hant"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/epicgames.contentListResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Epic Games Store event pages",
+        "tags": [
+          "epicgames"
+        ]
+      }
+    },
+    "/epicgames/external-search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the store's external catalogue search (its externalCatalogSearch query) verbatim: elements with gameId, title, coverImageUrl, url and developerDisplayName, plus paging (total, count, start). These are games listed in the store's catalogue that are not Epic offers. keyword is required (at most 200 characters); count is 1 to 100 and start pages the result. Browse data only.",
+        "operationId": "epicgames-external-search",
+        "parameters": [
+          {
+            "description": "Search text over external game titles",
+            "in": "query",
+            "name": "keyword",
+            "required": true,
+            "type": "string",
+            "x-example": "civ"
+          },
+          {
+            "default": 0,
+            "description": "Zero-based offset",
+            "in": "query",
+            "minimum": 0,
+            "name": "start",
+            "type": "integer"
+          },
+          {
+            "default": 20,
+            "description": "Page size, 1 to 100",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/epicgames.externalSearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Nothing matches the request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search the Epic Games Store external game catalogue",
+        "tags": [
+          "epicgames"
+        ]
+      }
+    },
+    "/epicgames/free-promotions": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the store's current and upcoming promotion offers for the requested locale and country. The response preserves the upstream Catalog searchStore payload and its promotion windows; a zero price alone does not mean an offer is part of a limited-time promotion.",
+        "operationId": "epicgames-free-promotions",
+        "parameters": [
+          {
+            "default": "en-US",
+            "description": "Store locale",
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          },
+          {
+            "default": "US",
+            "description": "Two-letter country code",
+            "in": "query",
+            "name": "country",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/epicgames.freePromotionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Epic Games Store free promotions",
+        "tags": [
+          "epicgames"
+        ]
+      }
+    },
+    "/epicgames/namespace": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a catalogue namespace from the store's own catalogNs query, verbatim: the display name, store and every page mapping (pageSlug, pageType, productId, sandboxId, offerId, prePurchaseOfferId, created, updated and deleted dates). pageSlug values feed epicgames-product and epicgames-sale pages; offerId feeds epicgames-offer. An unknown namespace answers 404. Browse data only.",
+        "operationId": "epicgames-namespace",
+        "parameters": [
+          {
+            "description": "Catalogue namespace",
+            "in": "query",
+            "name": "namespace",
+            "required": true,
+            "type": "string",
+            "x-example": "fn"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/epicgames.catalogResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Nothing matches the request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an Epic Games Store catalogue namespace",
+        "tags": [
+          "epicgames"
+        ]
+      }
+    },
+    "/epicgames/news": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a page of the store's blog posts from its content service verbatim (about 3,100 posts on 2026-12-19): each post's title, slug, url, date, author, category (cat), images and body content, plus paging (total, count, start). Filter by category (Launcher, News or fortnite, matched case-insensitively), choose one of 16 store languages, and page with count (1 to 100) and start. Content only.",
+        "operationId": "epicgames-news",
+        "parameters": [
+          {
+            "default": "en-US",
+            "description": "Content language",
+            "enum": [
+              "ar",
+              "de",
+              "en-US",
+              "es-ES",
+              "es-MX",
+              "fr",
+              "it",
+              "ja",
+              "ko",
+              "pl",
+              "pt-BR",
+              "ru",
+              "th",
+              "tr",
+              "zh-CN",
+              "zh-Hant"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          },
+          {
+            "description": "Post category",
+            "enum": [
+              "Launcher",
+              "News",
+              "fortnite"
+            ],
+            "in": "query",
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "default": 20,
+            "description": "Page size, 1 to 100",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "default": 0,
+            "description": "Zero-based offset of the first post",
+            "in": "query",
+            "minimum": 0,
+            "name": "start",
+            "type": "integer"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/epicgames.contentResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Epic Games Store news posts",
+        "tags": [
+          "epicgames"
+        ]
+      }
+    },
+    "/epicgames/offer": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one catalogue offer from the storefront's own catalogOffer GraphQL query, verbatim: title, id, namespace, short and long description, technical details (system requirements text), offer type, status and dates, images, seller, slugs, tags with names, groups and aliases (the discovery source for epicgames_search tag ids), items, custom attributes, categories, page mappings and the regional price with formatted amounts and applied rules. namespace and id come from an epicgames_search element. An unknown namespace or id returns 404. Browse data only: nothing is claimed, purchased or redeemed.",
+        "operationId": "epicgames-offer",
+        "parameters": [
+          {
+            "description": "Catalogue namespace of the offer",
+            "in": "query",
+            "name": "namespace",
+            "required": true,
+            "type": "string",
+            "x-example": "469efc19125a4c3fb518e4723ad3010e"
+          },
+          {
+            "description": "Offer id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "b3c31de27f6943e5a5021cb295355059"
+          },
+          {
+            "default": "US",
+            "description": "Two-letter storefront country whose price is returned",
+            "in": "query",
+            "name": "country",
+            "type": "string"
+          },
+          {
+            "default": "en-US",
+            "description": "Store locale",
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/epicgames.offerResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "No offer with that namespace and id",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one Epic Games Store catalogue offer",
+        "tags": [
+          "epicgames"
+        ]
+      }
+    },
+    "/epicgames/product-config": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a product's store, home and FAQ configuration from the store's own Product.sandbox query, verbatim: productId, mod-market flags, supported product types and three aliased configurations. store holds the display and developer names, publisher, release and effective dates, short description, game website, social links, key images, supported audio and text languages, technical requirements for Windows, macOS, Android and iOS, theme, legal and EULA links, cloud-gaming launch options and the tags (id, name, groupName). home holds the long description and the key images and videos. faq holds the FAQ. namespace is an epicgames-search element namespace (the sandbox id of the product); an unknown namespace answers 404. Browse data only.",
+        "operationId": "epicgames-product-config",
+        "parameters": [
+          {
+            "description": "Catalogue namespace, the sandbox id of the product",
+            "in": "query",
+            "name": "namespace",
+            "required": true,
+            "type": "string",
+            "x-example": "9773aa1aa54f4f7b80e44bef04986cea"
+          },
+          {
+            "default": "en-US",
+            "description": "Store locale",
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/epicgames.productConfigResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Nothing matches the request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an Epic Games Store product page configuration",
+        "tags": [
+          "epicgames"
+        ]
+      }
+    },
+    "/epicgames/product/{slug}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the Epic Games Store content service's page definition for one product slug, verbatim: the product namespace and name, theme and ratings blocks and the pages array (home, add-ons, FAQ and other tabs) with each page's content modules, in one of 16 store languages. The slug comes from a free-promotions offer's offerMappings[].pageSlug or catalogNs.mappings[].pageSlug (pageType productHome) or from the product URL store.epicgames.com/p/<slug>; many offers have no content page and answer 404. The locale is part of the upstream path and only the 16 languages that return distinct content are accepted, because any other value silently returns the en-US document. Content only: nothing is claimed, purchased or redeemed.",
+        "operationId": "epicgames-product",
+        "parameters": [
+          {
+            "description": "Product page slug: lowercase letters, digits and hyphens",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "hades"
+          },
+          {
+            "default": "en-US",
+            "description": "Content language",
+            "enum": [
+              "ar",
+              "de",
+              "en-US",
+              "es-ES",
+              "es-MX",
+              "fr",
+              "it",
+              "ja",
+              "ko",
+              "pl",
+              "pt-BR",
+              "ru",
+              "th",
+              "tr",
+              "zh-CN",
+              "zh-Hant"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/epicgames.productResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "No store content page exists for the slug",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an Epic Games Store product page definition",
+        "tags": [
+          "epicgames"
+        ]
+      }
+    },
+    "/epicgames/ratings": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a product's player rating from the store's own RatingsPolls query, verbatim: averageRating (null until the product has ratings) and pollResult, the player poll answers (id, tagId, pollDefinitionId, total and localized text with emoji and result title). The tagId is a usersay tag (see epicgames-tags). namespace is an epicgames-search element's namespace; a product the ratings service does not know answers 404. Browse data only.",
+        "operationId": "epicgames-ratings",
+        "parameters": [
+          {
+            "description": "Catalogue namespace (the product's sandbox id)",
+            "in": "query",
+            "name": "namespace",
+            "required": true,
+            "type": "string",
+            "x-example": "9773aa1aa54f4f7b80e44bef04986cea"
+          },
+          {
+            "default": "en-US",
+            "description": "Store locale",
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/epicgames.ratingsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Nothing matches the request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a product's Epic Games Store player ratings",
+        "tags": [
+          "epicgames"
+        ]
+      }
+    },
+    "/epicgames/sale/{slug}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one sale's content-service page verbatim (for example holiday-sale: header with the sale dates, theme, SEO data, FAQ and modules), in one of 16 store languages. Sale slugs appear in the /sales-and-specials/<slug> links of epicgames-sales (for example holiday-sale); an unknown slug answers 404. Content only.",
+        "operationId": "epicgames-sale",
+        "parameters": [
+          {
+            "description": "Sale page slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "holiday-sale"
+          },
+          {
+            "default": "en-US",
+            "description": "Content language",
+            "enum": [
+              "ar",
+              "de",
+              "en-US",
+              "es-ES",
+              "es-MX",
+              "fr",
+              "it",
+              "ja",
+              "ko",
+              "pl",
+              "pt-BR",
+              "ru",
+              "th",
+              "tr",
+              "zh-CN",
+              "zh-Hant"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/epicgames.contentResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "No sale page exists for the slug",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an Epic Games Store sale page",
+        "tags": [
+          "epicgames"
+        ]
+      }
+    },
+    "/epicgames/sales": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the content-service definition of the Sales & Specials landing page verbatim: its header, theme, SEO data, FAQ and the modules (banners, offer groups and links to the current sale pages), in one of 16 store languages. Content only.",
+        "operationId": "epicgames-sales",
+        "parameters": [
+          {
+            "default": "en-US",
+            "description": "Content language",
+            "enum": [
+              "ar",
+              "de",
+              "en-US",
+              "es-ES",
+              "es-MX",
+              "fr",
+              "it",
+              "ja",
+              "ko",
+              "pl",
+              "pt-BR",
+              "ru",
+              "th",
+              "tr",
+              "zh-CN",
+              "zh-Hant"
+            ],
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/epicgames.contentResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Epic Games Store sales and specials page",
+        "tags": [
+          "epicgames"
+        ]
+      }
+    },
+    "/epicgames/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Runs the storefront's own catalogue search (its searchStore GraphQL query) and returns the Catalog object verbatim: each offer's title, id, namespace, description, offer type, status and dates, images, seller, product and URL slugs, tag ids, items, custom attributes, categories, page mappings, regional price (with formatted amounts and applied rules) and promotion windows, plus paging with the total match count. Filter by free-text keywords, category path (games/edition/base|bundles/games|editors is the default; 23 paths work, among them games, addons, applications, software, engines and bundles, and several can be joined with |), numeric tag ids (names and groups from epicgames_tags; several ids joined with | must ALL match), offer type, coming-soon flag, price interval in minor units, contained-item namespace, namespace, release or effective date interval, on-sale and free-game flags, and sort by one of seven fields in either direction. Tags in each element carry id, name and group. count is capped by the store at 40. Offer ids and namespaces feed epicgames_offer; page slugs feed epicgames_product. Browse data only: nothing is claimed, purchased or redeemed.",
+        "operationId": "epicgames-search",
+        "parameters": [
+          {
+            "description": "Free-text search over offer titles and descriptions (at most 200 characters)",
+            "in": "query",
+            "name": "keywords",
+            "type": "string",
+            "x-example": "hades"
+          },
+          {
+            "default": "games/edition/base|bundles/games|editors",
+            "description": "Store category path or a pipe-separated list",
+            "in": "query",
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "description": "Numeric tag id (see epicgames-tags) or a pipe-separated list; every listed tag must match, for example 1216|1367 is Action AND RPG",
+            "in": "query",
+            "name": "tag",
+            "type": "string",
+            "x-example": "1216"
+          },
+          {
+            "description": "Catalogue namespace to restrict the search to, for example fn",
+            "in": "query",
+            "name": "namespace",
+            "type": "string",
+            "x-example": "fn"
+          },
+          {
+            "default": "releaseDate",
+            "description": "Sort field",
+            "enum": [
+              "releaseDate",
+              "title",
+              "currentPrice",
+              "creationDate",
+              "effectiveDate",
+              "viewableDate",
+              "lastModifiedDate"
+            ],
+            "in": "query",
+            "name": "sortBy",
+            "type": "string"
+          },
+          {
+            "default": "DESC",
+            "description": "Sort direction",
+            "enum": [
+              "ASC",
+              "DESC"
+            ],
+            "in": "query",
+            "name": "sortDir",
+            "type": "string"
+          },
+          {
+            "description": "Only offers currently on sale",
+            "in": "query",
+            "name": "onSale",
+            "type": "boolean"
+          },
+          {
+            "description": "Only free offers",
+            "in": "query",
+            "name": "freeGame",
+            "type": "boolean"
+          },
+          {
+            "default": 20,
+            "description": "Page size, 1 to 40",
+            "in": "query",
+            "maximum": 40,
+            "minimum": 1,
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "default": 0,
+            "description": "Zero-based offset of the first offer",
+            "in": "query",
+            "minimum": 0,
+            "name": "start",
+            "type": "integer"
+          },
+          {
+            "default": "US",
+            "description": "Two-letter storefront country whose prices are returned",
+            "in": "query",
+            "name": "country",
+            "type": "string"
+          },
+          {
+            "description": "Two-letter country the offers must be sold in; defaults to country",
+            "in": "query",
+            "name": "allowCountries",
+            "type": "string"
+          },
+          {
+            "default": "en-US",
+            "description": "Store locale",
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          },
+          {
+            "description": "Offer type filter",
+            "enum": [
+              "BASE_GAME",
+              "ADD_ON",
+              "DLC",
+              "EDITION",
+              "BUNDLE",
+              "DYNAMIC_BUNDLE",
+              "VIRTUAL_CURRENCY",
+              "OTHERS"
+            ],
+            "in": "query",
+            "name": "offerType",
+            "type": "string"
+          },
+          {
+            "description": "true for unreleased offers only, false for released offers only",
+            "in": "query",
+            "name": "comingSoon",
+            "type": "boolean"
+          },
+          {
+            "description": "Price interval in minor units [min,max], either bound optional: [0,0] free, [1,] paid, [,2000] up to 20.00",
+            "in": "query",
+            "name": "priceRange",
+            "type": "string",
+            "x-example": "[1,5000]"
+          },
+          {
+            "description": "Namespace of an item the offer contains, for example fn",
+            "in": "query",
+            "name": "itemNs",
+            "type": "string",
+            "x-example": "fn"
+          },
+          {
+            "description": "Release date interval [start,end] with ISO-8601 timestamps",
+            "in": "query",
+            "name": "releaseDate",
+            "type": "string",
+            "x-example": "[2024-01-01T00:00:00.000Z,2024-12-31T23:59:59.999Z]"
+          },
+          {
+            "description": "Effective (listing) date interval [start,end] with ISO-8601 timestamps",
+            "in": "query",
+            "name": "effectiveDate",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/epicgames.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search the Epic Games Store catalogue",
+        "tags": [
+          "epicgames"
+        ]
+      }
+    },
+    "/epicgames/sub-items": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns an offer's sub-items from the store's own offerSubItems query, verbatim: each item's namespace and id with its releaseInfo (appId and the platforms it is released for, for example Windows). namespace and id come from an epicgames-search element. An unknown offer answers 404. Browse data only.",
+        "operationId": "epicgames-sub-items",
+        "parameters": [
+          {
+            "description": "Catalogue namespace of the offer",
+            "in": "query",
+            "name": "namespace",
+            "required": true,
+            "type": "string",
+            "x-example": "a5b2e2249c8f4d059785a9adf91fc479"
+          },
+          {
+            "description": "Offer id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "87085ffb434c46afa60463396b1a4794"
+          },
+          {
+            "default": "en-US",
+            "description": "Store locale",
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/epicgames.catalogResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Nothing matches the request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the sub-items of an Epic Games Store offer",
+        "tags": [
+          "epicgames"
+        ]
+      }
+    },
+    "/epicgames/tags": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the store's live tag list from its own Catalog tags query, verbatim: each tag's numeric id (the value epicgames-search takes in its tag parameter), name in the requested locale, groupName (genre, feature, epicfeature, platform, event, subscription, usersay, accessibility, or null for ungrouped tags such as publisher sales), aliases, status and referenceCount (the number of offers carrying it). Filter by group, or by namespace for just the tags one product family uses, sort by referenceCount or name, and page with start and count (the whole list is under 999 tags). Tag names are translated by locale. Browse data only.",
+        "operationId": "epicgames-tags",
+        "parameters": [
+          {
+            "description": "Tag group, for example genre, feature, platform; cannot be combined with namespace",
+            "in": "query",
+            "name": "group",
+            "type": "string",
+            "x-example": "genre"
+          },
+          {
+            "description": "Catalogue namespace whose offers' tags to list; cannot be combined with group or sort",
+            "in": "query",
+            "name": "namespace",
+            "type": "string",
+            "x-example": "fn"
+          },
+          {
+            "default": "en-US",
+            "description": "Store locale for tag names",
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          },
+          {
+            "default": "referenceCount",
+            "description": "Sort field",
+            "enum": [
+              "referenceCount",
+              "name"
+            ],
+            "in": "query",
+            "name": "sortBy",
+            "type": "string"
+          },
+          {
+            "default": "DESC",
+            "description": "Sort direction",
+            "enum": [
+              "ASC",
+              "DESC"
+            ],
+            "in": "query",
+            "name": "sortDir",
+            "type": "string"
+          },
+          {
+            "default": 0,
+            "description": "Zero-based offset",
+            "in": "query",
+            "minimum": 0,
+            "name": "start",
+            "type": "integer"
+          },
+          {
+            "default": 999,
+            "description": "Page size, 1 to 999",
+            "in": "query",
+            "maximum": 999,
+            "minimum": 1,
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/epicgames.tagsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Epic Games Store tags",
+        "tags": [
+          "epicgames"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "epicgames"
+    }
+  ]
+}
